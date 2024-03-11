@@ -58,12 +58,12 @@ After creation, the virtual environment should be automatically activated. To ch
 
 We have created the project, created a virtual environment, and successfully activated it. All we have to do is install the libraries using **pip** (a package installer for Python).
 
-For example, run the `pip` commands below one by one to install the libraries.
+For example, from scratch the project is empty, run the `pip` commands below one by one to install these essential libraries.
 
 ```bash
 pip install robotframework
 pip install robotframework-ride
-pip install robotframework-seleniumlibrary
+pip install selenium
 ```
 
 These libraries will be installed in the isolated `.venv` of our project only.
@@ -75,7 +75,7 @@ pip freeze > requirements.txt
 ```
 If while working on the project, you decided to add more libraries, you can re-run the same command to save the newly added libraries.
 
-If you decide to set up the same project on a different machine, you can install all the same dependencies saved in the `requirements.txt` file. Just run
+If you decide to set up the same project on a different machine, or the project with existing `requirements.txt`, you can install all the same dependencies saved in the `requirements.txt` file. Just a single command
 
 ```bash
 pip install -r ./requirements.txt

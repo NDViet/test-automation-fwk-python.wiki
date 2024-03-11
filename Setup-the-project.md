@@ -62,6 +62,7 @@ For example, from scratch the project is empty, run the `pip` commands below one
 
 ```bash
 pip install robotframework
+pip install robotframework-pythonlibcore
 pip install robotframework-ride
 pip install selenium
 ```

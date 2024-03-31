@@ -1,41 +1,34 @@
 <!-- TOC -->
 * [Setup & configure environment](#setup--configure-environment)
-  * [Download and install an Integrated Development Environment (IDE).](#download-and-install-an-integrated-development-environment-ide)
   * [Download and install Python.](#download-and-install-python)
   * [Download and install Poetry](#download-and-install-poetry)
+  * [Download and install an Integrated Development Environment (IDE).](#download-and-install-an-integrated-development-environment-ide)
 * [Create the project with all needed test libraries.](#create-the-project-with-all-needed-test-libraries)
 <!-- TOC -->
 
 # Setup & configure environment
 
-## Download and install an Integrated Development Environment (IDE).
-
-Using PyCharm (Community Edition) as the IDE
-- Windows: https://www.jetbrains.com/pycharm/download/?section=windows
-- Unix: https://www.jetbrains.com/pycharm/download/?section=linux
-
-![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/d00f292f-2d00-471e-9f00-402530d457b8)
-
 ## Download and install Python.
 
 For Windows: https://www.python.org/downloads/windows/
 
-Download `Windows installer (64-bit)` with the latest version for a particular OS (recommend at least `3.11`)
+Download `Windows installer (64-bit)` with the latest version for a particular OS (recommend at least `3.11`). While installing, a recommendation to follow the below configs
 
-![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/ccc0b91c-c743-4c1e-bac8-6d9bdde4573a)
+![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/cff12d8e-3498-4c15-bd63-5d956583107a)
 
-- Click **Install Now** and follow the instructions prompted by the Python setup modal. Python will usually be installed in **C:\Users\%USERNAME%\AppData\Local\Programs\Python\\<Python_version>**
-- Remember to tick **“Add python.exe to PATH”**
+![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/abd90706-7b09-419d-bb3f-2efa1408a847)
 
-In case the default PATH is too long, or you are an advanced user. Select the option **Customize installation**
+![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/c6cbb155-156b-4c80-acc2-e286897baafd)
 
-In case you forgot to tick the `Add python.exe to PATH`, be sure to manually add this to your environment variable PATH by following these steps
+**Customize installation** allows us to set a custom path for installation, and all users can use the Python
+
+If you forgot to tick the `Add Python to environment variables` checkbox, you can add it to your environment variable PATH by following these steps. For example, Python is installed to `C:\Softwares\Python`, via the command line you can add to the system `PATH`
 
 ```Bash
-$Env:Path += ";C:\Users\$Env:USERNAME\AppData\Local\Programs\Python\<Python_version>"; setx -m PATH "$Env:Path"
+$Env:Path += ";C:\Softwares\Python\;C:\Softwares\Python\Scripts\"; setx -m PATH "$Env:Path"
 ```
 
-For Windows:
+Without command line, you can follow these steps:
 
 Search for `Edit the system environment variables`
 
@@ -45,9 +38,9 @@ Go to `Advanced` > `Environment Variables`
 
 Under the section `System variables` > variable `Path`, add 2 new lines for Python. For example
 
-![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/baf3bf4c-0b2f-44a6-a0e2-b98a79172d12)
+![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/d2d7e9be-e17a-4ea0-aa39-238e00758401)
 
-To verify the Python is installed successfully. You can open CMD and exec the command, it should return the correct version.
+To verify that Python is installed successfully, you can open CMD and execute the command; it should return the correct version.
 
 ```bash
 python --version
@@ -55,23 +48,21 @@ python --version
 
 ## Download and install Poetry
 
-For Windows
+There are multiple ways to install Poetry (refer to: https://realpython.com/dependency-management-python-poetry/)
+
+In most cases, the recommended way to install Poetry is with the help of `pipx`, which takes care of creating and maintaining isolated virtual environments for command-line Python applications. It is also common for both Windows and Unix
 
 ```Bash
-(Invoke-WebRequest -Uri https://install.python-poetry.org -UseBasicParsing).Content | py -
+python -m pip install pipx
 ```
 
-For Unix
+Now, install `poetry` by using `pipx`
 
 ```Bash
-curl -sSL https://install.python-poetry.org | python3 -
+pipx install poetry
 ```
 
-Set the system `PATH` for Poetry is executable. Using `Windows PowerShell` with `Run as Administrator`
-
-```Bash
-$Env:Path += ";C:\Users\$Env:USERNAME\AppData\Roaming\Python\Scripts"; setx -m PATH "$Env:Path"
-```
+Following `pipx` instructions for the first configuration needed. `poetry` is now globally available.
 
 ```Bash
 poetry --version
@@ -80,15 +71,31 @@ poetry --version
 References:
 - https://www.freecodecamp.org/news/how-to-build-and-publish-python-packages-with-poetry/
 
+Also, installing the `virtual` package enables the creation of isolated local virtual environments for Python projects. Virtual environments help avoid package conflicts and enable choosing specific package versions per project.
+
+```Bash
+pipx install virtualenv
+```
+
+## Download and install an Integrated Development Environment (IDE).
+
+Using PyCharm (Community Edition) as the IDE
+- Windows: https://www.jetbrains.com/pycharm/download/?section=windows
+- Unix: https://www.jetbrains.com/pycharm/download/?section=linux
+
+![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/d00f292f-2d00-471e-9f00-402530d457b8)
+
 # Create the project with all needed test libraries.
 
-Create a new Poetry project by using the `new` command followed by the name of the project. For example
+Refer to Poetry CLI usage: https://python-poetry.org/docs/cli/
+
+Create a new Poetry project by using the `new` command followed by the project's name. For example
 
 ```Bash
 poetry new test-automation-fwk-python
 ```
 
-These 2 configs are used to create the virtual environment in the project and the project will use it.
+These 2 configurations are used to create the virtual environment in the project, and the project will use it.
 
 ```Bash
 cd test-automation-fwk-python
@@ -106,11 +113,11 @@ poetry install
 
 Open the project in IDE (PyCharm)
 
-With the virtual env created in the project by Poetry, once open the project in IDE, the IDE can configure the base interpreter by using `.venv` itself
+With the virtual env created in the project by Poetry, once the project is opened in IDE, the IDE can configure the base interpreter by using `.venv` itself
 
-We have created the project with the isolated virtual environment, and successfully activated it. We are able to add more dependencies to the project via Poetry command `add`.
+We created and successfully activated the project with the isolated virtual environment. We can add more dependencies to the project via Poetry command `add`.
 
-For example, from scratch the project is empty, run the `poetry add` command below one by one to install these essential libraries.
+For example, if the project is empty and you are starting from scratch, run the `poetry add` command below one by one to install these essential libraries.
 
 ```bash
 poetry add robotframework
@@ -119,7 +126,7 @@ poetry add robotframework-ride
 poetry add selenium
 ```
 
-These libraries will be installed in the isolated `.venv` of our project only.
+These libraries will be installed in our project's isolated `.venv`.
 
 One good practice is to save the project dependencies in a `requirements.txt` file. With Poetry project, to create a `requirements.txt` file from the `poetry.lock` file, you can use the following command:
 

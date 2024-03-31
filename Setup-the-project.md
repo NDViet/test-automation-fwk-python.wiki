@@ -3,7 +3,9 @@
   * [Download and install Python.](#download-and-install-python)
   * [Download and install Poetry](#download-and-install-poetry)
   * [Download and install an Integrated Development Environment (IDE).](#download-and-install-an-integrated-development-environment-ide)
-* [Create the project with all needed test libraries.](#create-the-project-with-all-needed-test-libraries)
+* [Create the project for test libraries.](#create-the-project-for-test-libraries)
+  * [Initialize the project](#initialize-the-project)
+  * [Open the project in IDE (PyCharm)](#open-the-project-in-ide-pycharm)
 <!-- TOC -->
 
 # Setup & configure environment
@@ -85,57 +87,66 @@ Using PyCharm (Community Edition) as the IDE
 
 ![image](https://github.com/NDViet/test-automation-fwk-python/assets/23253546/d00f292f-2d00-471e-9f00-402530d457b8)
 
-# Create the project with all needed test libraries.
+# Create the project for test libraries.
 
 Refer to Poetry CLI usage: https://python-poetry.org/docs/cli/
 
-Create a new Poetry project by using the `new` command followed by the project's name. For example
+## Initialize the project
+
+- If you have not created the project yet. Create a new project by using the `new` command followed by project's folder name and the first package. For example
 
 ```Bash
-poetry new test-automation-fwk-python
+poetry new test-automation-fwk-python --name ndviet-test-automation
 ```
 
-These 2 configurations are used to create the virtual environment in the project, and the project will use it.
+- If the first package name is same as the project name, skip to set argument `--name`
+
+- If you have created an empty directory for the project, this command will help you create a `pyproject.toml` and the first package
 
 ```Bash
-cd test-automation-fwk-python
+poetry init --name ndviet-test-automation
+```
+
+- Configure the virtual environment in the project, and create it automatically if it isn't exist.
+
+```Bash
 poetry config --local virtualenvs.create true
 poetry config --local virtualenvs.in-project true
 ```
 
 For any `config --local` it will be added to `poetry.toml` which is the local configuration file for Poetry instances.
 
-Initialize `.env` in the project
+- To read the `pyproject.toml` file from the current project, resolves the dependencies, and installs them
 
 ```Bash
 poetry install
 ```
 
-Open the project in IDE (PyCharm)
+## Open the project in IDE (PyCharm)
 
-With the virtual env created in the project by Poetry, once the project is opened in IDE, the IDE can configure the base interpreter by using `.venv` itself
+With the virtual env created in the project by Poetry, once the project is opened in IDE, the IDE can configure the base interpreter by using `.venv` itself.
 
 We created and successfully activated the project with the isolated virtual environment. We can add more dependencies to the project via Poetry command `add`.
 
-For example, if the project is empty and you are starting from scratch, run the `poetry add` command below one by one to install these essential libraries.
+For example, if the project is empty, and you are starting from scratch, run the `poetry add` command below one by one to install these essential libraries. Or you can add it to `pyproject.toml` under section `[tool.poetry.dependencies]`, then perform `poetry install` once.
 
 ```bash
 poetry add robotframework
 poetry add robotframework-pythonlibcore
-poetry add robotframework-ride
 poetry add selenium
 ```
 
-These libraries will be installed in our project's isolated `.venv`.
+Those dependencies will be installed in project `.venv`.
 
 One good practice is to save the project dependencies in a `requirements.txt` file. With Poetry project, to create a `requirements.txt` file from the `poetry.lock` file, you can use the following command:
 
 ```bash
 poetry export --without-hashes --format=requirements.txt --output=requirements.txt
 ```
-If while working on the project, you decided to add more libraries, you can re-run the same command to save the newly added libraries.
 
-If you decide to set up the same project on a different machine, or the project with existing, you can install all the same dependencies. Just a single command
+If while working on the project, you decided to add more libraries, you can re-run the same command to export the newly added libraries.
+
+If you decide to set up the same project on a different machine, or the project with existing, you can install all the same dependencies. Just simplify to run the command
 
 ```bash
 poetry install
@@ -149,11 +160,12 @@ Create a `.gitignore` file to ignore `Virtualenv` resources and others to reduce
 poetry.lock
 ```
 
-You are able to launch the [RIDE](https://github.com/robotframework/RIDE) (the IDE exclusive for [Robot Framework](https://robotframework.org/) tests) with the `Virtualenv` in the project. For example, open the project in Terminal
+You are able to install globally `robotframework-ride` and launch the [RIDE](https://github.com/robotframework/RIDE) (the IDE exclusive for [Robot Framework](https://robotframework.org/) tests).
 
 ```bash
-.\.venv\Scripts\activate
-ride
+pipx install robotframework-ride
 ```
 
-Or double-click to launch `.venv\Scripts\ride.py`
+```Bash
+ride.py
+```
